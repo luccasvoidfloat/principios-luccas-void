@@ -1,4 +1,4 @@
-# Kit: como eu trabalho com o Claude (chat + Claude Code)
+# Princípios do Luccas: como eu trabalho com o Claude (chat + Claude Code)
 
 Este kit é a versão genérica do sistema que eu uso pra construir e manter o software da minha empresa sozinho, com o Claude como arquiteto/revisor e o Claude Code como executor. Tirei tudo que é da minha empresa (nomes, servidores, caminhos, domínios, clientes, detalhes de segurança). Onde havia algo específico, ficou um marcador `[ADAPTAR: ...]` dizendo o que vai ali.
 
@@ -40,7 +40,7 @@ Os arquivos de contexto são a pasta da obra que fica no canteiro: qualquer arqu
 Abra uma conversa nova no seu Projeto (com os 3 arquivos anexados) e cole isto:
 
 ```
-Anexei 3 arquivos de um kit de trabalho com Claude que um colega me passou: 01-INSTRUCOES-DO-PROJETO.md, 02-GUIDELINES.md e 03-LICOES.md. Eles têm marcadores [ADAPTAR: ...] onde entra informação minha.
+Anexei 3 arquivos dos Princípios do Luccas, um kit de trabalho com Claude que um colega me passou: 01-INSTRUCOES-DO-PROJETO.md, 02-GUIDELINES.md e 03-LICOES.md. Eles têm marcadores [ADAPTAR: ...] onde entra informação minha.
 
 Quero adaptar o kit pra minha realidade. Faça assim:
 1. Leia os 3 arquivos inteiros.

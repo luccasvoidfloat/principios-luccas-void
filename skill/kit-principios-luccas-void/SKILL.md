@@ -1,5 +1,5 @@
 ---
-name: "kit-trabalho-ia"
+name: "kit-principios-luccas-void"
 description: "Monta o sistema de trabalho com IA (chat = arquiteto/revisor, Claude Code = executor) pra um projeto novo: entrevista e gera instruções, guidelines e lições adaptadas."
 ---
 
@@ -39,7 +39,7 @@ Seções:
   2. Conteúdo pra copiar em caixa copiável; caixa com caixa dentro = arquivo .md; prosa = pra ler.
   3. PR lido pelo conector (ou arquivo, se não houver); nunca pedir pra colar centenas de linhas no chat.
   4. Gap analysis antes de feature com mais de 3 PRs: artefatos, atual vs alvo ✅/❌/🟡, sequência, apresentar antes do PR-1.
-  5. Proibido afirmar paridade ("está em produção", "idêntico") sem checklist: "X de Y feitos, faltam A, B".
+  5. Proibido afirmar paridade ("está em produção", "idêntico") sem checklist: "X de Y feitos, faltam A, B". Fluxo de usuário tem E2E com vídeo, prints e relatório como prova; "testei e passou" sem artefato não vale.
   6. (Opcional) Brief de design manda a ferramenta ler o código real primeiro e fecha com "divergência: o repo vence".
   7. Arquivo do Projeto muda = Claude entrega o arquivo inteiro, partindo da versão atual.
 - **Deploy:** os comandos e armadilhas reais dela; conferir branch antes de build/commit/push; merge ≠ deploy (checar migrations).
@@ -58,7 +58,7 @@ Título com versão e data, linha de histórico por versão, e as seções:
 - **§5 Gap analysis upfront.**
 - **§6 Sem paridade sem checklist.**
 - **§7 Regras do fluxo:** review = Claude; leitura de PR; formato de conteúdo; deploy resumido; segredo nunca no git.
-- **§8 Execução autônoma conservadora:** levantamento → implementação → autorrevisão → matriz → PR sem merge. Para e reporta se: algo não previsto, mexe em dinheiro, schema/permissão não previstos, diff grande demais, visual público muda. Matriz: dinheiro exato, regressão em caminho já em produção, guarda real, request forjado → erro limpo.
+- **§8 Execução autônoma conservadora:** levantamento → implementação → autorrevisão → matriz → PR sem merge. Para e reporta se: algo não previsto, mexe em dinheiro, schema/permissão não previstos, diff grande demais, visual público muda. Matriz: dinheiro exato, regressão em caminho já em produção, guarda real, request forjado → erro limpo, E2E no navegador com vídeo + prints + relatório como prova de que rodou, mutação (reintroduzir o bug faz o teste falhar).
 - **§9 Nunca explicação sem ação:** toda resposta que decide termina com o artefato pronto (bloco, .md, texto pra colar). Exceção: uma escolha da pessoa, uma pergunta só.
 - **§10 Menos idas e voltas:** lote por natureza; sequência declarada; um bloco roda o ciclo inteiro e imprime evidência; trava mecânica que aborta; auditoria sobre output bruto; uma pergunta no fim.
 - **§11 (opcional) Carimbo de contexto:** `📍 ÁREA › FRENTE › PR n/m (#x) › ETAPA`, com mapa de frentes como fonte.
@@ -73,6 +73,7 @@ Parte 1 — formato: fonte única (nada de arquivo paralelo), só entra o que va
 
 Parte 2 — lições genéricas; mantenha só as que servem à stack dela:
 - **Testes que mentem:** teste sequencial não prova corrida (use paralelo); mock que ignora WHERE passa com qualquer coisa (avaliar o predicado ou recusar); mock com formato errado concorda com o bug; teste de ausência precisa âncora de presença; mutação prova o teste; testar no ponto de uso, não só a função; teste que pula um caso denuncia o buraco; teste não enxerga dado de produção; fixture "N horas atrás" cruza meia-noite (congelar relógio).
+- **E2E:** "testei e passou" sem artefato não é prova (vídeo + prints + relatório junto do PR); E2E acha o que unitário não acha; conferir pra onde aponta (teste que escreve só em staging); vídeo/trace gravam token (tratar como segredo); esperar evento, nunca tempo fixo.
 - **Compila, passa, quebra no ar:** sem conflito ≠ compila junto (build na main mergeada entre merges); testes verdes ≠ boot verde (subir o serviço); typecheck que checa zero arquivos é vazio.
 - **Verificar em produção:** número citado ≠ medido; config no container, não no arquivo; fuso exige sonda (Postgres POSIX 'UTC-3' = UTC+3); convenções de data mistas no mesmo banco; 200 em SPA não é smoke; par de controle (rota real + inventada); frontend vivo ≠ backend vivo; alarme "falso" pode ser o sensor certo; estimativa envelhece.
 - **Deploy/infra:** subir só o serviço alterado; restart ≠ recriar; `$` em env vira vazio no Compose; última definição vence; migration antes do up; pull → build → up; rollback = revert, nunca reset --hard; nunca sed -i em log vivo; grep -r não segue symlink; segredo exposto = gerar outro.

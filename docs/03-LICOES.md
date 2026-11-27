@@ -25,6 +25,13 @@ Este arquivo é a memória de erros caros do projeto. A parte 1 explica o format
 - **Spec de teste não enxerga produção.** Proteção contra dado futuro do banco é guarda em runtime ou processo, nunca teste sobre fixture.
 - **Fixture com "N horas atrás" cruza a meia-noite** e quebra em certos horários. Congelar o relógio no teste.
 
+### Testes de ponta a ponta (E2E)
+- **"Testei e passou" sem artefato não é prova.** E2E grava vídeo, tira print de cada etapa e gera relatório; o artefato vai junto com o PR.
+- **E2E acha o que teste unitário não acha:** a tela que não chama a função, o botão que manda o request errado, o login que cai.
+- **Confira pra onde o E2E aponta.** Se a configuração mira produção, um teste que escreve (cria, edita, apaga) mexe em dado real. Teste que escreve só em staging, com conta própria.
+- **Vídeo e trace de E2E gravam token e corpo de login.** Trate os artefatos como segredo: fora do git, apague depois de auditar.
+- **Corrida no teste se resolve esperando o evento** (a URL mudar, o elemento aparecer), nunca com espera por tempo fixo.
+
 ### Compila, passa nos testes, quebra no ar
 - **`mergeable` / sem conflito ≠ compila junto.** PRs que mexem em arquivos diferentes mas dependem um do outro (assinatura de função, parâmetro novo) entram limpos e quebram o build. Rodar build e testes na main já mergeada, entre um merge e outro.
 - **Testes verdes ≠ boot verde.** Import no meio do arquivo, ordem de inicialização, env faltando: só aparece subindo o serviço de verdade. PR que toca schema ou dinheiro exige subir o container e ver o log de boot.

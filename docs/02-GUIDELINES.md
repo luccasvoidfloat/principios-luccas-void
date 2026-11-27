@@ -95,6 +95,7 @@ Proibido "está em produção / idêntico ao mockup / equivalente" sem evidênci
 - Usar "X de Y feitos, faltam A, B, C", nunca um "pronto/idêntico" solto.
 - Toda afirmação de paridade aponta pra uma checagem auditável (linha de diff, teste, verificação em staging).
 - O que não deu pra verificar, dizer que não verificou.
+- Fluxo que o usuário usa (tela, checkout, cadastro) tem teste E2E que roda no navegador e deixa artefato: vídeo, prints por etapa e relatório. O artefato é a prova de que o teste rodou; "testei e passou" sem artefato não vale.
 
 ## 7. Regras do meu fluxo
 
@@ -126,6 +127,8 @@ Ciclo: levantamento só-leitura → implementação cirúrgica → autorrevisão
 - [REGRESSÃO] comportamento idêntico em qualquer caminho JÁ em produção que o PR toca
 - [GUARDA REAL] validação nova provada no estado real do fluxo, não forçada
 - [FORJADO] request malformado → erro limpo, ordem das validações preservada
+- [E2E] fluxo tocado roda de ponta a ponta no navegador, com vídeo + prints + relatório anexados ao PR (ou caminho dos artefatos no relatório)
+- [MUTAÇÃO] teste novo provado reintroduzindo o bug: tem que falhar
 - [ADAPTAR: verificação específica da sua stack, ex.: webhook do provedor de pagamento em sandbox]
 
 ## 9. Nunca entregar explicação sem ação
