@@ -1,4 +1,5 @@
-# kit-trabalho-ia
+# princípios-luccas-void
+kit-trabalho-ia
 
 Um método pra construir e manter software com o Claude: o **Claude do chat** é o arquiteto e revisor, o **Claude Code** é o executor, e **você** decide e confere.
 
